@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" fill="none">
+    <circle cx="50" cy="75" r="40" fill="#ed1c24" />
+    <path d="M40 55L65 75L40 95V55Z" fill="white"/>
+    <text x="110" y="95" font-family="Arial, sans-serif" font-weight="900" font-size="60" fill="currentColor">
+        Dorm<tspan fill="#ed1c24">Finder</tspan>
+    </text>
+</svg>

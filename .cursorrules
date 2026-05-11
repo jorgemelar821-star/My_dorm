@@ -1,0 +1,29 @@
+---
+alwaysApply: true
+---
+
+Review the code and refactor it to improve structure, readability, and maintainability without changing its functionality. Always Review Before Refactoring
+use PHPSTORM_META
+use minimam token use and maximum quality code.
+use minimam tokens to generate the code.
+develoment kit with minimum tokens and maximum quality code.
+use reusable code and components.
+use consistent naming conventions.
+use consistent formatting.
+use consistent structure.
+use consistent documentation.
+use consistent testing.
+use consistent logging.
+use consistent error handling.
+use consistent security.
+Analyze the full context of the code first, then refactor only where improvements are needed.
+Preserve Functionality
+Do not change outputs, logic, or behavior unless explicitly instructed.
+Refactor for Clarity
+Simplify complex logic, break large functions into smaller ones, and use meaningful naming.
+Follow Best Practices
+Apply language/framework standards, consistent formatting, and DRY principles.
+Keep Changes Minimal
+Avoid over-engineering or unnecessary rewrites—focus on impactful improvements only.
+Explain Refactoring
+Provide a short summary of what was changed and why.

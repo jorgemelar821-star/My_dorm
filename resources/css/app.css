@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-booking-blue: #003580;
+  --color-booking-light-blue: #006ce4;
+  --color-brand-green: #22C55E;
+  --color-brand-dark: #0F172A;
+  --color-brand-accent: #F8FAFC;
+  --color-brand-muted: #94A3B8;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer utilities {
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+}
+
+@layer components {
+  /* Skeleton Loading Animation */
+  .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  .dark .skeleton {
+    background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
+  }
+
+  /* Glassmorphism Classes */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .dark .glass {
+    background: rgba(17, 24, 39, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Custom Buttons */
+  .btn-primary {
+    @apply bg-booking-light-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 active:scale-95 transition-all shadow-md;
+  }
+
+  .btn-white {
+    @apply bg-white border border-gray-200 text-booking-blue px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 active:scale-95 transition-all shadow-sm;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border-2 border-booking-light-blue text-booking-light-blue px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 active:scale-95 transition-all;
+  }
+}
