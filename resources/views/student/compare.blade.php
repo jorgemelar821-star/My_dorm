@@ -14,7 +14,7 @@
         <!-- Comparison Table -->
         <div class="bg-white rounded-xl shadow-lg overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full">
+                <table class="w-full min-w-[760px]">
                     <!-- Property Images -->
                     <tr class="border-b border-gray-200">
                         <td class="p-6 font-semibold text-gray-800 bg-gray-50 w-48">Property</td>

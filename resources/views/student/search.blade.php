@@ -12,7 +12,7 @@
                 <h1 class="text-3xl font-bold text-gray-800">Search Dorms</h1>
                 <p class="text-gray-600 mt-2">Find and compare available properties that fit your needs.</p>
             </div>
-            <a href="{{ route('student.compare') }}" class="btn-primary">Compare Selected Properties</a>
+            <a href="{{ route('student.compare') }}" class="btn-primary text-center">Compare Selected Properties</a>
         </div>
 
         @if(session('error'))
@@ -25,7 +25,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
-                    <input type="text" name="city" value="{{ request('city') }}" placeholder="City" class="w-full border border-gray-300 p-3 rounded outline-none focus:border-booking-light-blue">
+                    <input type="text" name="city" value="{{ request('city', request('location')) }}" placeholder="City or area" class="w-full border border-gray-300 p-3 rounded outline-none focus:border-booking-light-blue">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">Min Price</label>
@@ -44,8 +44,9 @@
                     <select name="property_type" class="w-full border border-gray-300 p-3 rounded outline-none focus:border-booking-light-blue">
                         <option value="">All types</option>
                         <option value="apartment" {{ request('property_type') == 'apartment' ? 'selected' : '' }}>Apartment</option>
-                        <option value="shared" {{ request('property_type') == 'shared' ? 'selected' : '' }}>Shared</option>
-                        <option value="private" {{ request('property_type') == 'private' ? 'selected' : '' }}>Private</option>
+                        <option value="hostel" {{ request('property_type') == 'hostel' ? 'selected' : '' }}>Hostel</option>
+                        <option value="shared_room" {{ request('property_type') == 'shared_room' ? 'selected' : '' }}>Shared Room</option>
+                        <option value="single_room" {{ request('property_type') == 'single_room' ? 'selected' : '' }}>Single Room</option>
                     </select>
                 </div>
                 <div class="md:col-span-2 lg:col-span-3 flex items-end">
@@ -56,7 +57,7 @@
 
         <div id="compareBar" class="hidden bg-white p-4 rounded-lg shadow mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div id="compareItems" class="flex flex-wrap gap-3"></div>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button type="button" onclick="compareProperties()" class="btn-primary">Compare Now</button>
                 <button type="button" onclick="clearCompare()" class="btn-white">Clear Selection</button>
             </div>

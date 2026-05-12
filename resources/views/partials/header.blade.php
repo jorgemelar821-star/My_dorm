@@ -47,6 +47,10 @@ $current = request()->routeIs('home') ? 'Home' :
         box-shadow: 0 0 12px rgba(34, 197, 94, 0.4) !important;
         background-color: rgba(34, 197, 94, 0.1) !important;
     }
+    @keyframes cityPulse {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-2px) scale(1.03); }
+    }
 </style>
 
 <header id="siteHeader" class="z-50 transition-all duration-500">
@@ -80,20 +84,20 @@ $current = request()->routeIs('home') ? 'Home' :
             </nav>
 
             {{-- RIGHT ACTIONS --}}
-            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2 sm:gap-4 lg:gap-6">
                 {{-- Language Selector --}}
-                <button class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <button class="hidden sm:flex w-10 h-10 items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
                     <i class="fas fa-globe text-base text-gray-400"></i>
                 </button>
 
                 {{-- Theme Toggle --}}
                 <button id="themeToggle" onclick="toggleTheme()" title="Toggle Theme"
-                    class="w-10 h-10 flex items-center justify-center rounded-full text-gray-400 hover:text-booking-light-blue hover:bg-blue-50 dark:hover:bg-white/5 transition-all duration-200">
-                    <i class="fas fa-moon text-base"></i>
+                    class="hidden sm:flex w-10 h-10 items-center justify-center rounded-full text-gray-400 hover:text-booking-light-blue hover:bg-blue-50 dark:hover:bg-white/5 transition-all duration-200">
+                    <i id="themeIcon" class="fas fa-moon text-base"></i>
                 </button>
 
                 {{-- Divider --}}
-                <div class="w-px h-6 bg-gray-200 dark:bg-gray-700 mx-1"></div>
+                <div class="hidden sm:block w-px h-6 bg-gray-200 dark:bg-gray-700 mx-1"></div>
 
                 {{-- Login/Signup or Profile --}}
                 @auth
@@ -156,7 +160,7 @@ $current = request()->routeIs('home') ? 'Home' :
                 </div>
                 @else
                 {{-- Guest: Login + Register --}}
-                <div class="flex items-center gap-4 border-l border-gray-200 dark:border-gray-800 pl-6 ml-2">
+                <div class="hidden md:flex items-center gap-4 border-l border-gray-200 dark:border-gray-800 pl-6 ml-2">
                     <a href="{{ route('login') }}"
                         class="flex items-center gap-2 text-[13px] font-bold text-gray-800 dark:text-gray-200 hover:text-[#ed1c24] transition-colors">
                         <i class="far fa-user-circle text-lg"></i> Login / Signup
@@ -171,6 +175,22 @@ $current = request()->routeIs('home') ? 'Home' :
                 </button>
             </div>
         </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 px-5 py-4 shadow-lg">
+        <nav class="flex flex-col gap-3 text-sm font-semibold">
+            <a href="{{ $navLinks['Home'] }}" class="text-gray-700 dark:text-gray-200 hover:text-[#ed1c24] transition-colors">Home</a>
+            <a href="{{ $navLinks['Search'] }}" class="text-gray-700 dark:text-gray-200 hover:text-[#ed1c24] transition-colors">Search</a>
+            <a href="{{ $navLinks['Pricing'] }}" class="text-gray-700 dark:text-gray-200 hover:text-[#ed1c24] transition-colors">Pricing</a>
+            <button type="button" onclick="toggleTheme()" class="flex items-center gap-2 text-left text-gray-700 dark:text-gray-200 hover:text-[#ed1c24] transition-colors">
+                <i class="fas fa-moon text-sm"></i> Toggle Theme
+            </button>
+            @auth
+                <a href="{{ $dashboardRoute }}" class="text-gray-700 dark:text-gray-200 hover:text-[#ed1c24] transition-colors">Dashboard</a>
+            @else
+                <a href="{{ route('login') }}" class="text-gray-700 dark:text-gray-200 hover:text-[#ed1c24] transition-colors">Login / Signup</a>
+            @endauth
+        </nav>
     </div>
 </header>
 

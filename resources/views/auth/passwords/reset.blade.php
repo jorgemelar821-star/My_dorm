@@ -1,65 +1,63 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Reset Password - DormFinder.com')
 
-@section('content')
-<style>
-    @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(14px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fadeUp .35s ease-out; }
-</style>
+@section('auth_nav_action')
+    <a href="{{ route('login') }}" class="rounded-full bg-[#ee2e24] px-5 py-2 text-sm font-bold text-white shadow-sm transition-transform active:scale-95">Sign In</a>
+@endsection
 
-<nav class="bg-booking-blue text-white px-4 py-3">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-        <div class="text-2xl font-bold">DormFinder.com</div>
-        <a href="{{ route('login') }}" class="btn-white">Back to Sign in</a>
-    </div>
-</nav>
-
-<div class="bg-booking-blue min-h-screen flex items-center justify-center px-4 py-16">
-    <div class="w-full max-w-md bg-white rounded-xl shadow-xl p-8 animate-fade-up">
-        <div class="text-center mb-6">
-            <h1 class="text-2xl font-bold text-gray-800">Create New Password</h1>
-            <p class="text-gray-600 mt-2 text-sm">Choose a strong password to secure your DormFinder student account.</p>
+@section('auth_form')
+    <div class="mb-7 text-center">
+        <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#ee2e24] text-white shadow-[0_10px_24px_rgba(238,46,36,0.24)]">
+            <span class="material-symbols-outlined">lock_reset</span>
         </div>
-
-        <form method="POST" action="{{ route('password.update') }}" class="space-y-4">
-            @csrf
-            <input type="hidden" name="token" value="{{ $token }}">
-
-            <div>
-                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-                <input id="email" type="email" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus
-                    placeholder="you@example.com"
-                    class="w-full border border-gray-300 p-3 rounded outline-none focus:border-booking-light-blue">
-                @error('email')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">New Password</label>
-                <input id="password" type="password" name="password" required autocomplete="new-password"
-                    placeholder="Enter new password"
-                    class="w-full border border-gray-300 p-3 rounded outline-none focus:border-booking-light-blue">
-                @error('password')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="password-confirm" class="block text-sm font-semibold text-gray-700 mb-2">Confirm Password</label>
-                <input id="password-confirm" type="password" name="password_confirmation" required autocomplete="new-password"
-                    placeholder="Confirm new password"
-                    class="w-full border border-gray-300 p-3 rounded outline-none focus:border-booking-light-blue">
-            </div>
-
-            <button type="submit" class="w-full bg-booking-light-blue text-white font-semibold py-3 rounded hover:bg-blue-700 transition">
-                Reset Password
-            </button>
-        </form>
+        <h2 class="text-3xl font-extrabold tracking-normal text-gray-950">Create New Password</h2>
+        <p class="mt-2 text-sm text-gray-500">Choose a strong password to secure your DormFinder account.</p>
     </div>
-</div>
+
+    @if ($errors->any())
+        <div class="auth-alert mb-5">{{ $errors->first() }}</div>
+    @endif
+
+    <form method="POST" action="{{ route('password.update-new') }}" class="space-y-5">
+        @csrf
+
+        <label class="relative block">
+            <span class="auth-label">New Password</span>
+            <input id="password" type="password" name="password" required autocomplete="new-password" placeholder="Enter new password" class="auth-input pr-12">
+            <button type="button" class="toggle-password absolute bottom-3.5 right-4 text-gray-400 transition-colors hover:text-[#ee2e24]" data-target="password" aria-label="Show password">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+        </label>
+
+        <label class="relative block">
+            <span class="auth-label">Confirm Password</span>
+            <input id="password-confirm" type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Confirm new password" class="auth-input pr-12">
+            <button type="button" class="toggle-password absolute bottom-3.5 right-4 text-gray-400 transition-colors hover:text-[#ee2e24]" data-target="password-confirm" aria-label="Show password">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+        </label>
+
+        <button type="submit" class="auth-primary">
+            <span class="material-symbols-outlined text-[18px]">done</span>
+            Reset Password
+        </button>
+    </form>
+@endsection
+
+@section('auth_scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.toggle-password').forEach((button) => {
+            button.addEventListener('click', () => {
+                const input = document.getElementById(button.dataset.target);
+                const icon = button.querySelector('.material-symbols-outlined');
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+                button.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+                icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+            });
+        });
+    });
+</script>
 @endsection

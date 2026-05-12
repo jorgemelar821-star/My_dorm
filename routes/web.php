@@ -45,6 +45,9 @@ Route::get('/fix-cache', function() {
 });
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/landing/cities/{city}/properties', [HomeController::class, 'cityProperties'])
+    ->where('city', '.*')
+    ->name('landing.city.properties');
 Route::post('/load-more', [HomeController::class, 'loadMore'])->name('load.more');
 Route::view('/pricing', 'pricing')->name('pricing');
 

@@ -14,10 +14,11 @@ class SearchController extends Controller
      */
     public function index(Request $request)
     {
+        $location = $request->input('location', $request->input('city'));
+
         $properties = Property::available()
             ->with('owner')
-            ->when($request->filled('location'), function ($q) use ($request) {
-                $location = $request->location;
+            ->when(filled($location), function ($q) use ($location) {
                 $q->where(function ($subQ) use ($location) {
                     $subQ->where('city', 'like', "%{$location}%")
                          ->orWhere('address', 'like', "%{$location}%");

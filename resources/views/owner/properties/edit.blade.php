@@ -11,8 +11,8 @@
     <div class="max-w-4xl mx-auto px-4 py-6">
 
         <!-- Top row: nav links LEFT, profile RIGHT -->
-        <div class="flex items-center justify-between mb-5">
-            <div class="flex items-center gap-2">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-5">
+            <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('home') }}"
                    class="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white/30 transition">
                     <i class="fas fa-home text-xs"></i> Home
@@ -53,7 +53,7 @@
     <div class="max-w-4xl mx-auto px-4">
 
 
-        <div class="bg-white p-8 rounded-lg shadow">
+        <div class="bg-white p-5 rounded-lg shadow sm:p-8">
             <form action="{{ route('owner.properties.update', $property) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
@@ -161,11 +161,11 @@
                     <p class="text-gray-500 text-sm mt-1">Upload multiple pictures. We recommend under 2000px for best performance.</p>
                 </div>
 
-                <div class="flex gap-4">
+                <div class="flex flex-col gap-3 sm:flex-row">
                     <button type="submit" class="bg-booking-light-blue text-white font-bold py-3 px-6 rounded hover:bg-blue-700">
                         Update Property
                     </button>
-                    <a href="{{ route('owner.properties.index') }}" class="bg-gray-300 text-gray-700 font-bold py-3 px-6 rounded hover:bg-gray-400">
+                    <a href="{{ route('owner.properties.index') }}" class="bg-gray-300 text-gray-700 font-bold py-3 px-6 rounded text-center hover:bg-gray-400">
                         Cancel
                     </a>
                 </div>

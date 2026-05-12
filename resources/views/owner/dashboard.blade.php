@@ -112,7 +112,7 @@
                                     </span>
                                 </div>
                                 
-                                <div class="grid grid-cols-4 gap-2 my-4 text-sm">
+                                <div class="grid grid-cols-2 gap-2 my-4 text-sm sm:grid-cols-4">
                                     <div>
                                         <div class="text-gray-500 text-xs">Price</div>
                                         <div class="font-bold text-gray-900">৳{{ number_format($property->price_per_month) }}</div>
@@ -131,7 +131,7 @@
                                     </div>
                                 </div>
                                 
-                                <div class="flex gap-3 mt-2">
+                                <div class="flex flex-col gap-3 mt-2 sm:flex-row">
                                     <a href="{{ route('student.properties.show', $property) }}" class="flex-1 py-2 rounded-full border-2 border-blue-500 text-blue-600 font-semibold text-center hover:bg-blue-50 transition">View Listing</a>
                                     <a href="{{ route('owner.properties.edit', $property) }}" class="flex-1 py-2 rounded-full bg-linear-to-r from-blue-500 to-teal-400 text-white font-semibold text-center hover:opacity-90 transition">Edit</a>
                                 </div>

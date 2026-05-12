@@ -129,7 +129,7 @@ class Property extends Model
         if (!empty($this->images) && is_array($this->images)) {
             return asset('storage/' . $this->images[0]);
         }
-        return asset('assets/images/placeholder.jpg');
+        return asset('images/landing/featured-dorm.jpg');
     }
 
     /**

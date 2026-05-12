@@ -28,19 +28,22 @@
         <!-- Quick Actions -->
         <div class="bg-white p-6 rounded-lg shadow mb-8">
             <h2 class="text-xl font-bold mb-4">Quick Actions</h2>
-            <a href="{{ route('student.search') }}" class="btn-primary">
-                <i class="fas fa-search"></i> Search Dorms
-            </a>
-            <a href="{{ route('student.bookings.index') }}" class="btn-primary ml-4">
-                <i class="fas fa-calendar"></i> My Bookings
-            </a>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <a href="{{ route('student.search') }}" class="btn-primary text-center">
+                    <i class="fas fa-search"></i> Search Dorms
+                </a>
+                <a href="{{ route('student.bookings.index') }}" class="btn-primary text-center">
+                    <i class="fas fa-calendar"></i> My Bookings
+                </a>
+            </div>
         </div>
 
         <!-- Recent Bookings -->
         <div class="bg-white p-6 rounded-lg shadow">
             <h2 class="text-xl font-bold mb-4">Recent Bookings</h2>
             @if($recentBookings->count() > 0)
-            <table class="w-full">
+            <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px]">
                 <thead>
                     <tr class="border-b">
                         <th class="text-left py-2">Property</th>
@@ -65,6 +68,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
             @else
             <p class="text-gray-600">No bookings yet. <a href="{{ route('student.search') }}" class="text-booking-light-blue">Search for dorms</a></p>
             @endif

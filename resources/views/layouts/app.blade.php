@@ -31,7 +31,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else
         @php
-            $manifest = json_decode(file_get_contents(public_path('build/manifest.json')), true);
+            $manifestPath = public_path('build/manifest.json');
+            $manifest = file_exists($manifestPath) ? json_decode(file_get_contents($manifestPath), true) : [];
             $cssFile = $manifest['resources/css/app.css']['file'] ?? null;
             $jsFile  = $manifest['resources/js/app.js']['file']  ?? null;
         @endphp

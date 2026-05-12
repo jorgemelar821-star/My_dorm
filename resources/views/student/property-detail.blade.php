@@ -11,9 +11,9 @@
             <div class="lg:col-span-2 space-y-6">
                 <div class="bg-white rounded-lg shadow overflow-hidden">
                     @if($property->images && count($property->images) > 0)
-                    <img src="{{ asset('storage/' . $property->images[0]) }}" alt="{{ $property->title }}" class="w-full h-96 object-cover">
+                    <img src="{{ asset('storage/' . $property->images[0]) }}" alt="{{ $property->title }}" class="w-full h-64 object-cover sm:h-96">
                     @else
-                    <div class="w-full h-96 bg-gray-200 flex items-center justify-center text-gray-500 text-xl">
+                    <div class="w-full h-64 bg-gray-200 flex items-center justify-center text-gray-500 text-xl sm:h-96">
                         No image available
                     </div>
                     @endif

@@ -11,8 +11,8 @@
     <div class="max-w-7xl mx-auto px-4 py-6">
 
         <!-- Top row: nav links LEFT, profile RIGHT -->
-        <div class="flex items-center justify-between mb-5">
-            <div class="flex items-center gap-2">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-5">
+            <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('home') }}"
                    class="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white/30 transition">
                     <i class="fas fa-home text-xs"></i> Home
@@ -112,7 +112,7 @@
                     </p>
 
                     <!-- Actions -->
-                    <div class="flex gap-2">
+                    <div class="flex flex-col gap-2 sm:flex-row">
                         <a href="{{ route('owner.properties.edit', $property) }}" class="flex-1 bg-blue-500 text-white text-center py-2 rounded hover:bg-blue-600 text-sm">
                             <i class="fas fa-edit"></i> Edit
                         </a>

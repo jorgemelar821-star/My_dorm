@@ -1,6 +1,6 @@
 @foreach($properties as $property)
 <div class="property-card-wrapper h-full {{ $cardClass ?? '' }}">
-    <div class="property-card bg-white dark:bg-gray-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col group"
+    <div class="property-card bg-white dark:bg-gray-900 rounded-lg overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col group"
         data-type="{{ $property->property_type }}"
         data-price="{{ $property->price_per_month }}"
         data-amenities='{{ json_encode($property->amenities ?? []) }}'>
@@ -53,7 +53,7 @@
             </div>
 
             <!-- Heart / Wishlist -->
-            <button class="wishlist-btn absolute bottom-4 right-4 w-12 h-12 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md rounded-2xl shadow-xl flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 hover:scale-110 active:scale-90 transition-all z-20 border border-white/20"
+            <button class="wishlist-btn absolute bottom-4 right-4 w-12 h-12 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md rounded-lg shadow-xl flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 hover:scale-110 active:scale-90 transition-all z-20 border border-white/20"
                 data-property-id="{{ $property->id }}">
                 @if(Auth::check() && in_array($property->id, $wishlistPropertyIds ?? []))
                 <i class="fas fa-heart text-rose-500 text-lg"></i>
@@ -66,7 +66,7 @@
         <!-- Property Details -->
         <div class="p-6 grow flex flex-col relative z-20">
             <!-- Smart Match -->
-            <div class="absolute -top-5 right-6 z-30 bg-linear-to-r from-booking-light-blue to-teal-400 text-white text-[10px] font-black px-4 py-2 rounded-xl shadow-xl border-2 border-white dark:border-gray-800 flex items-center gap-2">
+            <div class="absolute -top-5 right-6 z-30 bg-linear-to-r from-booking-light-blue to-teal-400 text-white text-[10px] font-black px-4 py-2 rounded-md shadow-xl border-2 border-white dark:border-gray-800 flex items-center gap-2">
                 <i class="fas fa-bolt text-yellow-300 animate-pulse"></i> {{ rand(85, 99) }}% MATCH
             </div>
             
@@ -87,7 +87,7 @@
             </p>
 
             <!-- Features Grid -->
-            <div class="grid grid-cols-3 gap-2 mb-6 p-3 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-800">
+            <div class="grid grid-cols-3 gap-2 mb-6 p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-100 dark:border-gray-800">
                 <div class="text-center">
                     <p class="text-[10px] font-black text-gray-400 uppercase tracking-tighter">Beds</p>
                     <p class="text-sm font-black dark:text-white">{{ $property->beds }}</p>
@@ -120,12 +120,12 @@
                 <div>
                     <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none">Price starts at</p>
                     <div class="flex items-baseline gap-1 mt-1">
-                        <span class="text-2xl font-black text-gray-900 dark:text-white leading-none">৳{{ number_format($property->price_per_month) }}</span>
+                        <span class="text-2xl font-black text-gray-900 dark:text-white leading-none">BDT {{ number_format($property->price_per_month) }}</span>
                         <span class="text-gray-500 text-xs font-bold">/mo</span>
                     </div>
                 </div>
                 <a href="{{ route('student.properties.show', $property) }}"
-                    class="w-12 h-12 bg-booking-blue dark:bg-booking-light-blue text-white rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30 hover:scale-110 active:scale-95 transition-all group-hover:rotate-12">
+                    class="w-12 h-12 bg-booking-blue dark:bg-booking-light-blue text-white rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/30 hover:scale-110 active:scale-95 transition-all group-hover:rotate-12">
                     <i class="fas fa-arrow-right"></i>
                 </a>
             </div>

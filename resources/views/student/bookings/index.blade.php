@@ -4,9 +4,9 @@
 
 @section('content')
 <nav class="bg-booking-blue text-white px-4 py-3">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <div class="max-w-7xl mx-auto flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
         <div class="text-2xl font-bold">DormFinder.com</div>
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
             <a href="{{ route('student.dashboard') }}" class="btn-white">Dashboard</a>
             <a href="{{ route('student.search') }}" class="btn-white">Search</a>
             <form action="{{ route('logout') }}" method="POST" class="inline">
@@ -36,7 +36,8 @@
 
         @if($bookings->count() > 0)
         <div class="bg-white rounded-lg shadow overflow-hidden">
-            <table class="min-w-full divide-y divide-gray-200">
+            <div class="overflow-x-auto">
+            <table class="w-full min-w-[760px] divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Property</th>
@@ -81,6 +82,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
         </div>
         @else
         <div class="bg-white p-8 rounded-lg shadow text-center">

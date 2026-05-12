@@ -1,53 +1,46 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Confirm Password - DormFinder.com')
 
-@section('content')
-<style>
-    @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(14px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fadeUp .35s ease-out; }
-</style>
+@section('auth_nav_action')
+    <a href="{{ route('login') }}" class="rounded-full bg-[#ee2e24] px-5 py-2 text-sm font-bold text-white shadow-sm transition-transform active:scale-95">Sign In</a>
+@endsection
 
-<nav class="bg-booking-blue text-white px-4 py-3">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-        <div class="text-2xl font-bold">DormFinder.com</div>
-        <a href="{{ route('login') }}" class="btn-white">Back to Sign in</a>
-    </div>
-</nav>
-
-<div class="bg-booking-blue min-h-screen flex items-center justify-center px-4 py-16">
-    <div class="w-full max-w-md bg-white rounded-xl shadow-xl p-8 animate-fade-up">
-        <div class="text-center mb-6">
-            <h1 class="text-2xl font-bold text-gray-800">Confirm Your Password</h1>
-            <p class="text-gray-600 mt-2 text-sm">Please confirm your password before continuing.</p>
+@section('auth_form')
+    <div class="mb-7 text-center">
+        <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#ee2e24] text-white shadow-[0_10px_24px_rgba(238,46,36,0.24)]">
+            <span class="material-symbols-outlined">shield_lock</span>
         </div>
+        <h2 class="text-3xl font-extrabold tracking-normal text-gray-950">Confirm Your Password</h2>
+        <p class="mt-2 text-sm text-gray-500">Please confirm your password before continuing.</p>
+    </div>
 
-        <form method="POST" action="{{ route('password.confirm') }}" class="space-y-4">
+    @if ($errors->any())
+        <div class="auth-alert mb-5">{{ $errors->first() }}</div>
+    @endif
+
+    @if (Route::has('password.confirm'))
+        <form method="POST" action="{{ route('password.confirm') }}" class="space-y-5">
             @csrf
-            <div>
-                <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
-                <input id="password" type="password" name="password" required autocomplete="current-password"
-                    placeholder="Enter your current password"
-                    class="w-full border border-gray-300 p-3 rounded outline-none focus:border-booking-light-blue">
-                @error('password')
-                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
+            <label class="block">
+                <span class="auth-label">Password</span>
+                <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your current password" class="auth-input">
+            </label>
 
-            <button type="submit" class="w-full bg-booking-light-blue text-white font-semibold py-3 rounded hover:bg-blue-700 transition">
+            <button type="submit" class="auth-primary">
+                <span class="material-symbols-outlined text-[18px]">verified_user</span>
                 Confirm Password
             </button>
         </form>
+    @else
+        <a href="{{ route('login') }}" class="auth-primary">
+            <span class="material-symbols-outlined text-[18px]">login</span>
+            Sign In Again
+        </a>
+    @endif
 
-        @if (Route::has('password.request'))
-            <p class="mt-6 text-center text-sm text-gray-600">
-                Forgot password?
-                <a href="{{ route('password.request') }}" class="text-booking-light-blue hover:underline">Reset it here</a>
-            </p>
-        @endif
-    </div>
-</div>
+    <p class="mt-6 text-center text-sm text-gray-500">
+        Forgot password?
+        <a href="{{ route('password.forgot') }}" class="font-bold text-[#ee2e24] hover:underline">Reset it here</a>
+    </p>
 @endsection

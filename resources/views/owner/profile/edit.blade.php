@@ -4,10 +4,10 @@
 
 @section('content')
 <nav class="bg-booking-blue text-white px-4 py-3">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <div class="max-w-7xl mx-auto flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
         <div class="text-2xl font-bold">DormFinder.com</div>
-        <div class="flex items-center gap-4">
-            <span>Welcome, {{ Auth::user()->name }}</span>
+        <div class="flex flex-wrap items-center gap-3">
+            <span class="w-full text-sm sm:w-auto">Welcome, {{ Auth::user()->name }}</span>
             <a href="{{ route('owner.dashboard') }}" class="btn-white">Dashboard</a>
             <form action="{{ route('logout') }}" method="POST" class="inline">
                 @csrf
@@ -35,7 +35,7 @@
 
                 <div class="mb-5">
                     <label for="location" class="block text-gray-700 font-bold mb-2">Location <span class="text-red-500">*</span></label>
-                    <div class="flex gap-3">
+                    <div class="flex flex-col gap-3 sm:flex-row">
                         <input
                             id="location"
                             name="location"
@@ -73,7 +73,7 @@
                     @enderror
                 </div>
 
-                <div class="flex items-center gap-3">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <x-ui.button type="submit" variant="primary" id="saveProfileBtn">Save Changes</x-ui.button>
                     <a href="{{ route('owner.dashboard') }}" class="bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded hover:bg-gray-400">Cancel</a>
                 </div>
